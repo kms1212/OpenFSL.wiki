@@ -14,7 +14,7 @@ To install with chocolatey:<br/>
 ## Configure CMake
 This project uses MSBuild to create binary files.<br/>
 `cd OpenFSL # Repository path
-cmake -S. -Bbuild \<br/>
+cmake -S. -Bbuild \
     -G “Visual Studio 2019” -A x64 # Target architecture
     -DBUILD_TESTING`
 
