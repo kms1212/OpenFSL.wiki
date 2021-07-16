@@ -50,6 +50,6 @@ If you specified CMAKE_BUILD_TYPE to Debug in configuration time
 <pre><code>cmake --build {Build Directory} --target package</code></pre>
 
 ### Run build, test, package at once
-<pre><code>cmake --build build --target all_build run_tests package</code></pre>
+<pre><code>cmake --build build —-build-config {Build Config} --target all_build run_tests package</code></pre>
 
 # For Unix-like platforms
