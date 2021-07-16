@@ -13,11 +13,21 @@ To install with chocolatey:<br/>
 
 ## Configure CMake
 This project uses MSBuild to create binary files.<br/>
-<pre><code>cd OpenFSL # Repository path
-cmake -S. -Bbuild \
-    -G “Visual Studio 2019” -A x64 # Target architecture
-    -DBUILD_TESTING
+<pre><code>cd path/to/repo # Repository path
+cmake -S. -Bbuild \ # Source and build directory
+      -G “Visual Studio 2019” \ # Project generator. Only Visual Studio has been tested.
+      -A x64 \ # Target architecture
+      -Doptions # Options
 </code></pre>
+|Option|Description|Type|Default|
+|------|---|---|---|
+|NO_BUILD|Do not build library|Bool|false|
+|BUILD_TESTING|Build and run the test suite for this project|Bool|true|
+|BUILD_FAT32|Build FAT32 module|Bool|true|
+|DOXYGEN_GENERATE|Generate Doxygen documents|Bool|false|
+|PACKAGE_TYPE|Set package type(NIGHTLY, BETA, RELEASE)|String|NIGHTLY|
+|PACKAGE_GENERATE|Generate package|Bool|false|
+|PACKAGE_GENERATOR|Set package generator(TGZ, STGZ, TBZ2, ZIP, NSIS[64], DEB, RPM)|String|ZIP|
 
 
 # For Unix-like platforms
