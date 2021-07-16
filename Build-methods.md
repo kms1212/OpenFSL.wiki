@@ -7,16 +7,17 @@
 - Doxygen, graphviz (optional, for generating documents)
 
 To install with chocolatey:<br/>
-`choco install cmake 7zip nsis doxygen.install graphviz`
+<pre><code>choco install cmake 7zip nsis doxygen.install graphviz</code></pre>
 
 > **_Currently Chocolatey package doxygen.install has a problem, you have to manually specify the path of doxygen folder to PATH._**
 
 ## Configure CMake
 This project uses MSBuild to create binary files.<br/>
-`cd OpenFSL # Repository path
+<pre><code>cd OpenFSL # Repository path
 cmake -S. -Bbuild \
     -G “Visual Studio 2019” -A x64 # Target architecture
-    -DBUILD_TESTING`
+    -DBUILD_TESTING
+</code></pre>
 
 
 # For Unix-like platforms
