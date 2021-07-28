@@ -13,7 +13,7 @@ To install with chocolatey:<br/>
 
 ## Build
 ### Clone repository
-You can clone the source code of OpenFSL using
+Clone the source code of OpenFSL using
 <pre><code>git clone https://github.com/kms1212/OpenFSL.git</code></pre>
 
 ### Configure CMake
@@ -29,14 +29,15 @@ cmake -S. -B{Build Directory} \ # Source and build directory
 |CMAKE_BUILD_TYPE|Project build type(Debug, Release)|String|Not Set|
 |NO_BUILD|Do not build library|Bool|false|
 |BUILD_TESTING|Build and run the test suite for this project|Bool|true|
+|BUILD_APP|Build the test application project for this project|Bool|false|
 |BUILD_FAT32|Build FAT32 module|Bool|true|
 |DOXYGEN_GENERATE|Generate Doxygen documents|Bool|false|
 |PACKAGE_TYPE|Set package type(NIGHTLY, BETA, RELEASE)|String|NIGHTLY|
 |PACKAGE_GENERATE|Generate package|Bool|false|
-|PACKAGE_GENERATOR|Set package generator(TGZ, STGZ, TBZ2, ZIP, NSIS[64], DEB, RPM)|String|ZIP|
+|PACKAGE_GENERATOR|Set package generator(TGZ, STGZ, TBZ2, ZIP, NSIS[64])|String|ZIP|
 
 ### Run build methods
-Basically, on CMake with Visual Studio, you have to specify build type once more with `--config` argument in build time.<br/>
+On CMake with Visual Studio, you have to specify build type once more with `--config` argument in build time.<br/>
 **For example:**
 If you specified CMAKE_BUILD_TYPE to Release in configuration time
 <pre><code>cmake --build {Build Directory} --config Release</code></pre>
@@ -50,6 +51,60 @@ If you specified CMAKE_BUILD_TYPE to Debug in configuration time
 <pre><code>cmake --build {Build Directory} --target package</code></pre>
 
 ### Run build, test, package at once
-<pre><code>cmake --build build —-config {Build Config} --target all_build run_tests package</code></pre>
+<pre><code>cmake --build {Build Directory} --config {Build Config} --target all_build run_tests package</code></pre>
 
 # For Unix-like platforms
+## Dependencies
+- CMake >=3.4
+- gcc / clang latest
+- GNU binutils / llvm latest
+- GNU make / BSD make
+- zip (optional, for testing library)
+- Doxygen, graphviz (optional, for generating documents)
+
+To install with apt(Debian-family):<br/>
+<pre><code>sudo apt install cmake (gcc binutils/clang llvm) zip doxygen graphviz</code></pre>
+
+To install with yum(RHEL-family):<br/>
+<pre><code>sudo yum install cmake (gcc binutils/clang llvm) zip doxygen graphviz</code></pre>
+
+To install with pacman(Arch-family):<br/>
+<pre><code>sudo pacman install cmake (gcc binutils/clang llvm) zip doxygen graphviz</code></pre>
+
+To install with brew(macOS):<br/>
+<pre><code>brew install cmake (gcc binutils/clang llvm) zip doxygen graphviz</code></pre>
+
+## Build
+### Clone repository
+Clone the source code of OpenFSL using
+<pre><code>git clone https://github.com/kms1212/OpenFSL.git</code></pre>
+
+### Configure CMake
+<pre><code>cd path/to/repo # Repository path
+cmake -S. -B{Build Directory} \ # Source and build directory
+      -Doptions # Options
+</code></pre>
+#### Options
+|Option|Description|Type|Default|
+|------|---|---|---|
+|CMAKE_BUILD_TYPE|Project build type(Debug, Release)|String|Not Set|
+|NO_BUILD|Do not build library|Bool|false|
+|BUILD_TESTING|Build and run the test suite for this project|Bool|true|
+|BUILD_APP|Build the test application project for this project|Bool|false|
+|BUILD_FAT32|Build FAT32 module|Bool|true|
+|DOXYGEN_GENERATE|Generate Doxygen documents|Bool|false|
+|PACKAGE_TYPE|Set package type(NIGHTLY, BETA, RELEASE)|String|NIGHTLY|
+|PACKAGE_GENERATE|Generate package|Bool|false|
+|PACKAGE_GENERATOR|Set package generator(TGZ, STGZ, TBZ2, ZIP, DEB, RPM)|String|ZIP|
+
+### Run build methods
+<pre><code>cmake --build {Build Directory}</code></pre>
+
+### Run test
+<pre><code>ctest --test-dir {Build Directory}</code></pre>
+
+### Create package
+<pre><code>cmake --build {Build Directory} --target package</code></pre>
+
+### Run build, test, package at once
+<pre><code>cmake --build {Build Directory} --target all test package</code></pre>
