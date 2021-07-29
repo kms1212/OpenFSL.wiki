@@ -71,6 +71,9 @@ To install with yum(RHEL-family):<br/>
 To install with pacman(Arch-family):<br/>
 <pre><code>sudo pacman install cmake (gcc binutils/clang llvm) zip doxygen graphviz</code></pre>
 
+To install with pkg(FreeBSD):<br/>
+<pre><code>sudo pkg install cmake (gcc binutils/clang llvm) zip doxygen graphviz</code></pre>
+
 To install with brew(macOS):<br/>
 <pre><code>brew install cmake (gcc binutils/clang llvm) zip doxygen graphviz</code></pre>
 
