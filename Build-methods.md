@@ -1,13 +1,14 @@
 # For Windows platforms
 ## Dependencies
 - CMake >=3.4
+- nasm latest
 - Visual Studio >=2019
 - 7zip (optional, for testing library)
 - nsis (optional, for generating package binary)
 - Doxygen, graphviz (optional, for generating documents)
 
 To install with chocolatey:<br/>
-<pre><code>choco install cmake 7zip nsis doxygen.install graphviz</code></pre>
+<pre><code>choco install nasm cmake 7zip nsis doxygen.install graphviz</code></pre>
 
 > **_Currently Chocolatey package doxygen.install has a problem, you have to manually specify the path of Doxygen folder to PATH._**
 
@@ -40,9 +41,9 @@ cmake -S. -B{Build Directory} \ # Source and build directory
 On CMake with Visual Studio, you have to specify build type once more with `--config` argument in build time.<br/>
 **For example:**
 If you specified CMAKE_BUILD_TYPE to Release in configuration time
-<pre><code>cmake --build {Build Directory} --config Release</code></pre>
+<pre><code>cmake --build {Build Directory} --config Release --target buildutils/all_build all_build</code></pre>
 If you specified CMAKE_BUILD_TYPE to Debug in configuration time
-<pre><code>cmake --build {Build Directory} --config Debug</code></pre>
+<pre><code>cmake --build {Build Directory} --config Debug --target buildutils/all_build all_build</code></pre>
 
 ### Run test
 <pre><code>ctest --test-dir {Build Directory} --build-config {Build Type}</code></pre>
@@ -51,11 +52,12 @@ If you specified CMAKE_BUILD_TYPE to Debug in configuration time
 <pre><code>cmake --build {Build Directory} --target package</code></pre>
 
 ### Run build, test, package at once
-<pre><code>cmake --build {Build Directory} --config {Build Config} --target all_build run_tests package</code></pre>
+<pre><code>cmake --build {Build Directory} --config {Build Config} --target buildutils/all_build all_build run_tests package</code></pre>
 
 # For Unix-like platforms
 ## Dependencies
 - CMake >=3.4
+- nasm latest
 - gcc / clang latest
 - GNU binutils / llvm latest
 - GNU make / BSD make
@@ -63,19 +65,19 @@ If you specified CMAKE_BUILD_TYPE to Debug in configuration time
 - Doxygen, graphviz (optional, for generating documents)
 
 To install with apt(Debian-family):<br/>
-<pre><code>sudo apt install cmake (gcc binutils/clang llvm) zip doxygen graphviz</code></pre>
+<pre><code>sudo apt install nasm cmake (gcc binutils/clang llvm) zip doxygen graphviz</code></pre>
 
 To install with yum(RHEL-family):<br/>
-<pre><code>sudo yum install cmake (gcc binutils/clang llvm) zip doxygen graphviz</code></pre>
+<pre><code>sudo yum install nasm cmake (gcc binutils/clang llvm) zip doxygen graphviz</code></pre>
 
 To install with pacman(Arch-family):<br/>
-<pre><code>sudo pacman install cmake (gcc binutils/clang llvm) zip doxygen graphviz</code></pre>
+<pre><code>sudo pacman install nasm cmake (gcc binutils/clang llvm) zip doxygen graphviz</code></pre>
 
 To install with pkg(FreeBSD):<br/>
-<pre><code>sudo pkg install cmake (gcc binutils/clang llvm) zip doxygen graphviz</code></pre>
+<pre><code>sudo pkg install nasm cmake (gcc binutils/clang llvm) zip doxygen graphviz</code></pre>
 
 To install with brew(macOS):<br/>
-<pre><code>brew install cmake (gcc binutils/clang llvm) zip doxygen graphviz</code></pre>
+<pre><code>brew install nasm cmake (gcc binutils/clang llvm) zip doxygen graphviz</code></pre>
 
 ## Build
 ### Clone repository
@@ -101,7 +103,7 @@ cmake -S. -B{Build Directory} \ # Source and build directory
 |PACKAGE_GENERATOR|Set package generator(TGZ, STGZ, TBZ2, ZIP, DEB, RPM)|String|ZIP|
 
 ### Run build methods
-<pre><code>cmake --build {Build Directory}</code></pre>
+<pre><code>cmake --build {Build Directory} --target bintoc all</code></pre>
 
 ### Run test
 <pre><code>ctest --test-dir {Build Directory}</code></pre>
@@ -110,4 +112,4 @@ cmake -S. -B{Build Directory} \ # Source and build directory
 <pre><code>cmake --build {Build Directory} --target package</code></pre>
 
 ### Run build, test, package at once
-<pre><code>cmake --build {Build Directory} --target all test package</code></pre>
+<pre><code>cmake --build {Build Directory} --target bintoc all test package</code></pre>
