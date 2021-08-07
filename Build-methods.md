@@ -93,6 +93,7 @@ cmake -S. -B{Build Directory} \ # Source and build directory
 |Option|Description|Type|Default|
 |------|---|---|---|
 |CMAKE_BUILD_TYPE|Project build type(Debug, Release)|String|Not Set|
+|TARGET_ARCHITECTURE|Target architecture(Depends on compiler)|String|Not Set|
 |NO_BUILD|Do not build library|Bool|false|
 |BUILD_TESTING|Build and run the test suite for this project|Bool|true|
 |BUILD_APP|Build the test application project for this project|Bool|false|
