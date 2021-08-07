@@ -114,3 +114,9 @@ cmake -S. -B{Build Directory} \ # Source and build directory
 
 ### Run build, test, package at once
 <pre><code>cmake --build {Build Directory} --target all test package</code></pre>
+
+## Build automatically
+Shell script for auto build is available.
+It supports RHEL, Alpine, Arch, SuSE, Debian and FreeBSD.
+Tested with Debian and FreeBSD.
+<pre><code>sudo bash autobuild.sh</code></pre>
