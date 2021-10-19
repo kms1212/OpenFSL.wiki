@@ -1,8 +1,8 @@
 # For Windows platforms
 ## Dependencies
-- CMake >=3.4
+- CMake >=3.4 (not tested, latest recommended)
 - nasm latest
-- Visual Studio >=2019
+- Visual Studio >=2013 (not tested, latest recommended)
 - jq
 - 7zip (optional, for testing library)
 - nsis (optional, for generating package binary)
@@ -21,9 +21,9 @@ Clone the source code of OpenFSL using
 ### Configure CMake
 <pre><code>cd path/to/repo # Repository path
 cmake -S. -B{Build Directory} \ # Source and build directory
-      -G “Visual Studio 2019” \ # Project generator. Only Visual Studio has been tested.
+      -G “Visual Studio 2019” \ # Project generator.
       -A x64 \ # Target architecture
-      -Doptions # Options
+      -Doptions=value # Options
 </code></pre>
 #### Options
 |Option|Description|Type|Default|
@@ -33,6 +33,8 @@ cmake -S. -B{Build Directory} \ # Source and build directory
 |BUILD_TESTING|Build and run the test suite for this project|Bool|true|
 |BUILD_APP|Build the test application project for this project|Bool|false|
 |BUILD_FAT32|Build FAT32 module|Bool|true|
+|BUILD_NTFS|Build NTFS module|Bool|true|
+|LIBRARY_TYPE|Library type(SHARED, STATIC)|String|SHARED|
 |DOXYGEN_GENERATE|Generate Doxygen documents|Bool|false|
 |PACKAGE_TYPE|Set package type(NIGHTLY, BETA, RELEASE)|String|NIGHTLY|
 |PACKAGE_GENERATE|Generate package|Bool|false|
@@ -57,7 +59,7 @@ If you specified CMAKE_BUILD_TYPE to Debug in configuration time
 
 # For Unix-like platforms
 ## Dependencies
-- CMake >=3.4
+- CMake >=3.4 (not tested, latest recommended)
 - nasm latest
 - gcc / clang latest
 - GNU binutils / llvm latest
@@ -67,10 +69,10 @@ If you specified CMAKE_BUILD_TYPE to Debug in configuration time
 - Doxygen, graphviz (optional, for generating documents)
 
 To install with apt(Debian-family):<br/>
-<pre><code>sudo apt install nasm cmake (gcc binutils/clang llvm) zip  jq doxygen graphviz</code></pre>
+<pre><code>sudo apt install nasm cmake (gcc binutils/clang llvm) zip jq doxygen graphviz</code></pre>
 
 To install with yum(RHEL-family):<br/>
-<pre><code>sudo yum install nasm cmake (gcc binutils/clang llvm) zip  jq doxygen graphviz</code></pre>
+<pre><code>sudo yum install nasm cmake (gcc binutils/clang llvm) zip jq doxygen graphviz</code></pre>
 
 To install with pacman(Arch-family):<br/>
 <pre><code>sudo pacman install nasm cmake (gcc binutils/clang llvm) zip jq doxygen graphviz</code></pre>
@@ -89,17 +91,20 @@ Clone the source code of OpenFSL using
 ### Configure CMake
 <pre><code>cd path/to/repo # Repository path
 cmake -S. -B{Build Directory} \ # Source and build directory
-      -Doptions # Options
+      -Doptions=value # Options
 </code></pre>
 #### Options
 |Option|Description|Type|Default|
 |------|---|---|---|
 |CMAKE_BUILD_TYPE|Project build type(Debug, Release)|String|Not Set|
-|TARGET_ARCHITECTURE|Target architecture(Depends on compiler)|String|Not Set|
+|TARGET_ARCHITECTURE|Target architecture for gcc(Depends on compiler)|String|native|
+|TARGET_TRIPLET|Target system triplet for clang(def. x86_64-unknown-linux-gnu)|String|x86_64-unknown-linux-gnu|
 |NO_BUILD|Do not build library|Bool|false|
 |BUILD_TESTING|Build and run the test suite for this project|Bool|true|
 |BUILD_APP|Build the test application project for this project|Bool|false|
 |BUILD_FAT32|Build FAT32 module|Bool|true|
+|BUILD_NTFS|Build NTFS module|Bool|true|
+|LIBRARY_TYPE|Library type(SHARED, STATIC)|String|SHARED|
 |DOXYGEN_GENERATE|Generate Doxygen documents|Bool|false|
 |PACKAGE_TYPE|Set package type(NIGHTLY, BETA, RELEASE)|String|NIGHTLY|
 |PACKAGE_GENERATE|Generate package|Bool|false|
@@ -118,7 +123,7 @@ cmake -S. -B{Build Directory} \ # Source and build directory
 <pre><code>cmake --build {Build Directory} --target all test package</code></pre>
 
 ## Build automatically
-Shell script for auto build is available.
-It supports RHEL, Alpine, Arch, SuSE, Debian and FreeBSD.
+Shell script for the automatic build is available.
+OpenFSL supports RHEL, Alpine, Arch, SuSE, Debian and FreeBSD.
 Tested with Debian and FreeBSD.
 <pre><code>sudo bash autobuild.sh</code></pre>
