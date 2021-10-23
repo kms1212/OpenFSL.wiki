@@ -9,7 +9,7 @@
 #include <openfsl/fat32/fs_fat32.h>
 
 int main(int argc, char** argv) {
-    FileBlockDevice fbd;
+    openfsl::FileBlockDevice fbd;
 
     openFSL::BlockDevice::DiskParameter parameter;
     parameter.bytesPerSector = 512;  // Default BPS value = 512
