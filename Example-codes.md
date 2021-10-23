@@ -23,7 +23,7 @@ int main(int argc, char** argv) {
               Image file name    File mode */
     
     // Initialize FAT32 file system___________________________________________
-    openFSL::FAT32 fat32(dd, "\\/", "::");
+    openFSL::FAT32 fat32(fbd, "\\/", "::");
     /*                     ^   ^      ^
                            |   |      Root directory name (in this option, "::/subdir" represents
                            |   |                           subdirectory "subdir" in the root directory.)
