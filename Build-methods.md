@@ -6,12 +6,9 @@
 - jq
 - 7zip (optional, for testing library)
 - NSIS (optional, for generating package binary)
+- OpenSSL
+- zlib
 - Doxygen, graphviz (optional, for generating documents)
-
-To install with chocolatey:<br/>
-<pre><code>choco install nasm cmake 7zip jq nsis doxygen.install graphviz</code></pre>
-
-> **_Currently Chocolatey package doxygen.install has a problem, you have to manually specify the path of Doxygen folder to PATH._**
 
 ## Build
 ### Clone repository
@@ -63,12 +60,11 @@ If you specified CMAKE_BUILD_TYPE to Debug in configuration time
 - NASM latest
 - MinGW GCC latest
 - jq
+- OpenSSL
+- zlib
 - 7zip (optional, for testing library)
 - NSIS (optional, for generating package binary)
 - Doxygen, graphviz (optional, for generating documents)
-
-To install with chocolatey:<br/>
-<pre><code>choco install nasm cmake 7zip jq nsis doxygen.install graphviz</code></pre>
 
 > **_Currently Chocolatey package doxygen.install has a problem, you have to manually specify the path of Doxygen folder to PATH._**
 
@@ -124,23 +120,10 @@ If you specified CMAKE_BUILD_TYPE to Debug in configuration time
 - GNU binutils / LLVM latest
 - GNU make / BSD make
 - jq
+- OpenSSL
+- zlib
 - zip (optional, for testing library)
 - Doxygen, graphviz (optional, for generating documents)
-
-To install with apt(Debian-family):<br/>
-<pre><code>sudo apt install nasm cmake (gcc binutils/clang llvm) zip jq doxygen graphviz</code></pre>
-
-To install with yum(RHEL-family):<br/>
-<pre><code>sudo yum install nasm cmake (gcc binutils/clang llvm) zip jq doxygen graphviz</code></pre>
-
-To install with pacman(Arch-family):<br/>
-<pre><code>sudo pacman install nasm cmake (gcc binutils/clang llvm) zip jq doxygen graphviz</code></pre>
-
-To install with pkg(FreeBSD):<br/>
-<pre><code>sudo pkg install nasm cmake (gcc binutils/clang llvm) zip jq doxygen graphviz</code></pre>
-
-To install with brew(macOS):<br/>
-<pre><code>brew install nasm cmake (gcc binutils/clang llvm) zip jq doxygen graphviz</code></pre>
 
 ## Build
 ### Clone repository
