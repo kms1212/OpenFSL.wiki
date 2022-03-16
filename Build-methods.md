@@ -1,5 +1,7 @@
 # For Windows platforms (MSVC)
+
 ## Dependencies
+
 - CMake >=3.4 (not tested, latest recommended)
 - NASM latest
 - Visual Studio >=2013 (not tested, latest recommended)
@@ -11,18 +13,23 @@
 - Doxygen, graphviz (optional, for generating documents)
 
 ## Build
+
 ### Clone repository
+
 Clone the source code of OpenFSL using
 <pre><code>git clone https://github.com/kms1212/OpenFSL.git</code></pre>
 
 ### Configure CMake
+
 <pre><code>cd path/to/repo # Repository path
 cmake -S. -B{Build Directory} \ # Source and build directory
       -G “Visual Studio 2019” \ # Project generator.
       -A x64 \ # Target architecture
       -Doptions=value # Options
 </code></pre>
+
 #### Options
+
 |Option|Description|Type|Default|
 |------|---|---|---|
 |CMAKE_BUILD_TYPE|Project build type(Debug, Release)|String|Not Set|
@@ -38,6 +45,7 @@ cmake -S. -B{Build Directory} \ # Source and build directory
 |PACKAGE_GENERATOR|Set package generator(TGZ, STGZ, TBZ2, ZIP, NSIS[64])|String|ZIP|
 
 ### Run build methods
+
 On CMake with Visual Studio, you have to specify build type once more with `--config` argument in build time.<br/>
 **For example:**
 If you specified CMAKE_BUILD_TYPE to Release in configuration time
@@ -46,16 +54,21 @@ If you specified CMAKE_BUILD_TYPE to Debug in configuration time
 <pre><code>cmake --build {Build Directory} --config Debug --target all_build</code></pre>
 
 ### Run test
+
 <pre><code>ctest --test-dir {Build Directory} --build-config {Build Type}</code></pre>
 
 ### Create package
+
 <pre><code>cmake --build {Build Directory} --target package</code></pre>
 
 ### Run build, test, package at once
+
 <pre><code>cmake --build {Build Directory} --config {Build Config} --target all_build run_tests package</code></pre>
 
 # For Windows platforms (MinGW)
+
 ## Dependencies
+
 - CMake >=3.4 (not tested, latest recommended)
 - NASM latest
 - MinGW GCC latest
@@ -69,17 +82,21 @@ If you specified CMAKE_BUILD_TYPE to Debug in configuration time
 > **_Currently Chocolatey package doxygen.install has a problem, you have to manually specify the path of Doxygen folder to PATH._**
 
 ## Build
+
 ### Clone repository
+
 Clone the source code of OpenFSL using
 <pre><code>git clone https://github.com/kms1212/OpenFSL.git</code></pre>
 
 ### Configure CMake
+
 <pre><code>cd path/to/repo # Repository path
 cmake -S. -B{Build Directory} \ # Source and build directory
       -Doptions=value # Options
 </code></pre>
 
 #### Options
+
 |Option|Description|Type|Default|
 |------|---|---|---|
 |CMAKE_BUILD_TYPE|Project build type(Debug, Release)|String|Not Set|
@@ -96,6 +113,7 @@ cmake -S. -B{Build Directory} \ # Source and build directory
 |PACKAGE_GENERATOR|Set package generator(TGZ, STGZ, TBZ2, ZIP, NSIS[64])|String|ZIP|
 
 ### Run build methods
+
 On CMake with Visual Studio, you have to specify build type once more with `--config` argument in build time.<br/>
 **For example:**
 If you specified CMAKE_BUILD_TYPE to Release in configuration time
@@ -104,16 +122,21 @@ If you specified CMAKE_BUILD_TYPE to Debug in configuration time
 <pre><code>cmake --build {Build Directory} --config Debug --target all_build</code></pre>
 
 ### Run test
+
 <pre><code>ctest --test-dir {Build Directory} --build-config {Build Type}</code></pre>
 
 ### Create package
+
 <pre><code>cmake --build {Build Directory} --target package</code></pre>
 
 ### Run build, test, package at once
+
 <pre><code>cmake --build {Build Directory} --config {Build Config} --target all_build run_tests package</code></pre>
 
 # For Unix-like platforms
+
 ## Dependencies
+
 - CMake >=3.4 (not tested, latest recommended)
 - NASM latest
 - GCC / Clang latest
@@ -126,17 +149,21 @@ If you specified CMAKE_BUILD_TYPE to Debug in configuration time
 - Doxygen, graphviz (optional, for generating documents)
 
 ## Build
+
 ### Clone repository
+
 Clone the source code of OpenFSL using
 <pre><code>git clone https://github.com/kms1212/OpenFSL.git</code></pre>
 
 ### Configure CMake
+
 <pre><code>cd path/to/repo # Repository path
 cmake -S. -B{Build Directory} \ # Source and build directory
       -Doptions=value # Options
 </code></pre>
 
 #### Options
+
 |Option|Description|Type|Default|
 |------|---|---|---|
 |CMAKE_BUILD_TYPE|Project build type(Debug, Release)|String|Not Set|
@@ -154,18 +181,23 @@ cmake -S. -B{Build Directory} \ # Source and build directory
 |PACKAGE_GENERATOR|Set package generator(TGZ, STGZ, TBZ2, ZIP, DEB, RPM)|String|ZIP|
 
 ### Run build methods
+
 <pre><code>cmake --build {Build Directory} --target all</code></pre>
 
 ### Run test
+
 <pre><code>ctest --test-dir {Build Directory}</code></pre>
 
 ### Create package
+
 <pre><code>cmake --build {Build Directory} --target package</code></pre>
 
 ### Run build, test, package at once
+
 <pre><code>cmake --build {Build Directory} --target all test package</code></pre>
 
 ## Build automatically
+
 Shell script for the automatic build is available.
 OpenFSL supports RHEL, Alpine, Arch, SuSE, Debian and FreeBSD.
 Tested with Debian and FreeBSD.
