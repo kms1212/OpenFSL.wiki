@@ -199,6 +199,6 @@ cmake -S. -B{Build Directory} \ # Source and build directory
 ## Build automatically
 
 Shell script for the automatic build is available.
-OpenFSL supports RHEL, Alpine, Arch, SuSE, Debian and FreeBSD.
+The autobuild script supports RHEL, Alpine, Arch, SuSE, Debian and FreeBSD.
 Tested with Debian and FreeBSD.
 <pre><code>sudo bash autobuild.sh</code></pre>
