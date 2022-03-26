@@ -23,14 +23,14 @@ int main(int argc, char** argv) {
               Image file name    File mode */
     
     // Initialize FAT32 file system___________________________________________
-    openFSL::FAT32 fat32(fbd, "\\/", "::");
-    /*                     ^   ^      ^
-                           |   |      Root directory name (in this option, "::/subdir" represents
-                           |   |                           subdirectory "subdir" in the root directory.)
-                           |   Path separator.
-                           |   Can contain multiple characters,
-                           |   the first one is the main separator and the others are alternatives.
-       Disk device class to use in fat32 */
+    openFSL::FAT32 fat32(&fbd, "\\/", "::");
+    /*                   ^     ^      ^
+                         |     |      Root directory name (in this example, "::/subdir" represents
+                         |     |                           subdirectory "subdir" in the root directory.)
+                         |     Path separator.
+                         |     Can contain multiple characters,
+                         |     the first one is the main separator and the others are alternatives.
+       Disk device class pointer to use in fat32 */
 
     // FAT32 enable cache_____________________________________________________
     fat32.enableCache(128); // Maximum cache entry size. Memory usage is variable.
@@ -38,13 +38,14 @@ int main(int argc, char** argv) {
     // FAT32 change directory_________________________________________________
     fat32.changeDirectory("::/foo/bar/baz/..");
     /*                    ^
-                          Path to go */
+                          Path to navigate */
 
     // FAT32 list directory___________________________________________________
     std::vector<openFSL::FS_FAT32::FileInfo> buf; // buffer to store list
-    fat32.listDirectory(&buf,  // File list buffer, will be cleared when method called.
-        openFSL::FS_FAT32::FileAttribute::Directory | openFSL::FS_FAT32::FileAttribute::Archive,  // Filter
-        "..");  // Pathname to list
+    fat32.listDirectory(&buf, // File list buffer, will be cleared when method called.
+        "..",  // Path to list
+        openFSL::FS_FAT32::FileAttribute::Directory | openFSL::FS_FAT32::FileAttribute::Archive  // Filter
+        );
     
     return 0;
 }
